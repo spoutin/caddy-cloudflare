@@ -82,10 +82,10 @@ jobs:
           for arch in amd64 arm64; do
             docker buildx build \
               --platform "linux/${arch}" \
-              --target builder \
+              --target binary \
               --output "type=local,dest=dist/${arch}" \
               .
-            mv "dist/${arch}/usr/bin/caddy" "dist/caddy-linux-${arch}"
+            mv "dist/${arch}/caddy" "dist/caddy-linux-${arch}"
             chmod +x "dist/caddy-linux-${arch}"
             rm -rf "dist/${arch}"
           done
