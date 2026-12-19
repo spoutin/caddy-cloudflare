@@ -1,0 +1,12 @@
+version: 2
+updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "daily"
+    groups:
+      caddy:
+        patterns:
+          - "caddy"
+    commit-message:
+      prefix: "chore(deps)"
