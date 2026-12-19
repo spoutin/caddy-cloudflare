@@ -1,6 +1,10 @@
-FROM caddy:2.11.9-builder AS builder
+FROM --platform=$BUILDPLATFORM caddy:2.11.9-builder AS builder
 
-RUN xcaddy build --with github.com/caddy-dns/cloudflare
+ARG TARGETOS=linux
+ARG TARGETARCH=amd64
+
+RUN GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
+    xcaddy build --with github.com/caddy-dns/cloudflare
 
 FROM caddy:2.11.9-alpine
 
